@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>
-/* Blog featured image 1200x630. Render: python3 render.py blog-featured.html out.jpg 1200 630 */
+/* Blog featured image 1200x800 (3:2) so the whole image shows in the website blog cards (they use aspect-ratio 3/2). Render: python3 render.py blog-featured.html out.jpg 1200 800 */
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1200px;height:630px;font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif;overflow:hidden}
-.wrap{position:relative;width:1200px;height:630px;color:#fff;background:
+body{width:1200px;height:800px;font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif;overflow:hidden}
+.wrap{position:relative;width:1200px;height:800px;color:#fff;background:
  radial-gradient(circle at 92% 12%,rgba(255,255,255,.08) 0 170px,transparent 171px),
  radial-gradient(circle at 4% 110%,rgba(214,40,40,.20) 0 200px,transparent 201px),
  linear-gradient(160deg,#0e7a43 0%,#0a5a32 45%,#063a20 100%)}
@@ -13,22 +13,22 @@ body{width:1200px;height:630px;font-family:"DejaVu Sans","Liberation Sans",Arial
 .brand b{display:block;font-size:32px;letter-spacing:1px}
 .brand span{font-size:19px;color:#cfe9d9}
 .tag{position:absolute;right:60px;top:70px;background:#ffd166;color:#063a20;font-weight:800;font-size:20px;padding:10px 22px;border-radius:40px;letter-spacing:2px}
-.main{position:absolute;left:60px;right:60px;top:200px}
-.kicker{font-size:22px;font-weight:800;color:#ffd166;letter-spacing:3px;margin-bottom:14px}
-h1{font-size:56px;line-height:1.08;font-weight:900}
+.main{position:absolute;left:60px;right:60px;top:225px}
+.kicker{font-size:26px;font-weight:800;color:#ffd166;letter-spacing:3px;margin-bottom:14px}
+h1{font-size:64px;line-height:1.08;font-weight:900}
 h1 em{font-style:normal;color:#ff7a7a}
-.foot{position:absolute;left:0;right:0;bottom:0;height:96px;background:#fff;color:#0a5a32;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0 60px;border-top:7px solid #d62828}
+.foot{position:absolute;left:0;right:0;bottom:0;height:110px;background:#fff;color:#0a5a32;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0 60px;border-top:7px solid #d62828}
 .foot .l{font-size:22px;font-weight:800;white-space:nowrap}
 .foot .r{text-align:right}
 .foot .r span{display:block;font-size:16px;color:#4a6b58}
 .foot .r b{display:block;font-size:32px;color:#d62828;white-space:nowrap;line-height:1.1}
-.chips{display:flex;gap:14px;margin-top:30px}.chip{background:rgba(255,255,255,.1);border-left:6px solid #ffd166;border-radius:12px;padding:12px 18px;font-size:21px;font-weight:700;white-space:nowrap}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px}.chip{background:rgba(255,255,255,.1);border-left:6px solid #ffd166;border-radius:12px;padding:16px 20px;font-size:27px;font-weight:700;white-space:nowrap;overflow:hidden}
 </style></head><body><div class="wrap">
 <div class="top"><div class="mark"><img src="anc-logo.png"></div><div class="brand"><b>AL NAEEM CARGO</b><span>Car Carrier Service · Since 1998</span></div></div>
 <div class="tag">CAR CARRIER GUIDE</div>
 <div class="main">
  <div class="kicker">SARDIYON KA MAUSAM · FOG SEASON</div>
- <h1>Dhund mein gari doosre shehar<br><em>kaise bhejein? 6 zaroori tips</em></h1>
+ <h1>Dhund mein gari<br><em>kaise bhejein?</em></h1>
  <div class="chips"><div class="chip">⏱ Delivery time</div><div class="chip">📸 Photos + inspection</div><div class="chip">📄 Pakki bilty</div><div class="chip">📲 Live updates</div></div>
 </div>
 <div class="foot">
