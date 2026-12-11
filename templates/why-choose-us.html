@@ -77,8 +77,8 @@ body,.wrap{height:1350px !important}
  if(!els.length) return;
  els.forEach(function(e){e.style.marginTop='0px';});
  var t=1e9,b=-1e9;els.forEach(function(e){var r=e.getBoundingClientRect();t=Math.min(t,r.top);b=Math.max(b,r.bottom);});
- var TOP=200, BOT=wrap.clientHeight-150-30, dy=(TOP+(BOT-TOP-(b-t))/2)-t;
- if(dy>0) els.forEach(function(e){e.style.transform='translateY('+dy+'px)';});
+ var band=wrap.querySelector('.band.on'); var TOP=200, BOT=(band?band.offsetTop:wrap.clientHeight-150)-30, dy=(TOP+(BOT-TOP-(b-t))/2)-t;
+ if(dy!==0) els.forEach(function(e){e.style.transform='translateY('+dy+'px)';});
 })();
 </script>
 </body></html>
