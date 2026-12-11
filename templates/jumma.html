@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Play;src:url(fonts/playfair-display-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Play;src:url(fonts/playfair-display-latin-400-italic.woff2);font-weight:400;font-style:italic}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1080px;font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif;overflow:hidden}
+.wrap{position:relative;width:1080px;height:1080px;overflow:hidden;background:
+ radial-gradient(ellipse at 50% 42%,rgba(255,209,102,.16) 0,transparent 55%),
+ linear-gradient(180deg,#032515 0%,#06402a 55%,#0a5a32 100%);color:#fff}
+.pattern{position:absolute;inset:0;opacity:.07}
+.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9b0;box-shadow:0 0 8px #ffd166}
+.moon{position:absolute;right:95px;top:150px;width:84px;height:84px;border-radius:50%;box-shadow:-18px 10px 0 0 #ffd166;transform:rotate(-20deg);filter:drop-shadow(0 0 18px rgba(255,209,102,.5))}
+.top{position:absolute;left:60px;top:50px;display:flex;align-items:center;gap:20px;z-index:3}
+.mark{width:140px;height:112px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:8px solid #d62828}
+.brand b{display:block;font-size:40px;letter-spacing:1px}
+.brand span{font-size:22px;color:#cfe9d9}
+.tag{position:absolute;right:60px;top:80px;background:#ffd166;color:#063a20;font-weight:800;font-size:24px;padding:12px 24px;border-radius:40px;letter-spacing:2px;z-index:3}
+.main{position:absolute;left:60px;right:60px;top:196px;text-align:center;z-index:2}
+.kicker{font-size:24px;font-weight:800;color:#ffd166;letter-spacing:4px}
+h1{font-family:Play,serif;font-weight:700;font-size:88px;line-height:1.05;margin-top:12px;color:#ffd166;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px auto 20px;color:#ffd166;font-size:22px}
+.orn:before,.orn:after{content:"";width:150px;height:2px;background:linear-gradient(90deg,transparent,#ffd166)}
+.orn:after{transform:scaleX(-1)}
+.had{margin:0 auto;width:900px;border:2px solid rgba(255,209,102,.55);border-radius:22px;padding:16px 30px 12px;background:rgba(3,37,21,.55)}
+.ar{font-family:Amiri,serif;word-spacing:8px;font-size:46px;direction:rtl;color:#fff;line-height:1.5}
+.tr{font-family:Play,serif;font-style:italic;font-size:30px;line-height:1.35;color:#e8f5ec;margin-top:6px}
+.ref{font-family:Nast,serif;font-size:22px;line-height:1.9;color:#ffd166;letter-spacing:2px;margin-top:12px;font-weight:700}
+.mosque{position:absolute;left:0;right:0;bottom:150px;width:1080px;height:140px;z-index:1}
+.foot{gap:24px;position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;color:#0a5a32;display:flex;align-items:center;justify-content:space-between;padding:0 60px;border-top:8px solid #d62828;z-index:3}
+
+/* ---- shared alignment (all templates) ---- */
+.top{top:56px !important;left:60px !important}
+.tag{top:84px !important;right:60px !important}
+.foot{height:150px !important;padding:0 60px !important;gap:32px !important;display:flex !important;align-items:center !important;justify-content:space-between !important}
+.foot .l{flex:1 1 auto;min-width:0;overflow:hidden}
+.foot .l b{font-size:28px !important;white-space:nowrap}
+.foot .l span{font-size:19px !important;white-space:nowrap;display:block;margin-top:4px}
+.foot .r{flex:0 0 auto;text-align:right}
+.foot .r span{display:block;font-size:19px !important;color:#4a6b58}
+.foot .r b{display:block;font-size:36px !important;line-height:1.1 !important;color:#d62828;white-space:nowrap;margin-top:2px}
+@font-face{font-family:Sch;src:url(fonts/scheherazade-new-arabic-500-normal.woff2)}
+@font-face{font-family:Nast;src:url(fonts/noto-nastaliq-urdu-arabic-500-normal.woff2)}
+.ar2{font-family:Sch,serif;font-size:38px;line-height:1.5;direction:rtl;color:#fff;word-spacing:4px}
+.ur{font-family:Nast,serif;font-size:25px;line-height:1.95;direction:rtl;color:#e8f5ec;margin-top:6px}
+</style></head><body><div class="wrap">
+<svg class="pattern" width="1080" height="1080"><defs><pattern id="p" width="90" height="90" patternUnits="userSpaceOnUse"><g fill="none" stroke="#ffd166" stroke-width="2"><rect x="25" y="25" width="40" height="40"/><rect x="25" y="25" width="40" height="40" transform="rotate(45 45 45)"/><circle cx="45" cy="45" r="8"/></g></pattern></defs><rect width="1080" height="1080" fill="url(#p)"/></svg>
+<div class="stars"><i style="left:120px;top:250px"></i><i style="left:230px;top:330px;width:3px;height:3px"></i><i style="left:910px;top:360px"></i><i style="left:980px;top:300px;width:3px;height:3px"></i><i style="left:170px;top:420px;width:3px;height:3px"></i><i style="left:860px;top:220px;width:3px;height:3px"></i></div>
+<div class="moon"></div>
+<div class="top"><div class="mark"><img src="anc-logo.png" style="width:118px"></div><div class="brand"><b>AL NAEEM CARGO</b><span>Car Carrier Service · Since 1998</span></div></div>
+<div class="tag">FRIDAY</div>
+<div class="main">
+ <div class="kicker">11 DEC 2026 · JUMMA</div>
+ <h1>Jumma Mubarak</h1>
+ <div class="orn">✦</div>
+ <div class="had">
+  <div class="ar2">يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ<br>فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ وَذَرُوا الْبَيْعَ ۚ<br>ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ</div>
+  <div class="ur">اے ایمان والو! جب جمعہ کے دن نماز کے لیے اذان دی جائے تو اللہ کے ذکر کی طرف<br>جلدی کرو اور خرید و فروخت چھوڑ دو، یہ تمہارے لیے بہتر ہے اگر تم جانتے ہو۔</div>
+  <div class="ref">سورۃ الجمعہ، آیت ۹</div>
+ </div>
+</div>
+<svg class="mosque" viewBox="0 0 1080 190" preserveAspectRatio="none"><g fill="#021d10" opacity=".92">
+ <rect x="0" y="150" width="1080" height="40"/>
+ <rect x="150" y="40" width="26" height="150"/><path d="M150 40 L163 5 L176 40Z"/><rect x="146" y="70" width="34" height="8"/>
+ <rect x="904" y="40" width="26" height="150"/><path d="M904 40 L917 5 L930 40Z"/><rect x="900" y="70" width="34" height="8"/>
+ <rect x="380" y="110" width="320" height="80"/>
+ <path d="M410 112 Q410 20 540 10 Q670 20 670 112Z"/><rect x="537" y="-10" width="6" height="24"/>
+ <path d="M230 150 Q230 105 285 100 Q340 105 340 150Z"/><rect x="230" y="148" width="110" height="42"/>
+ <path d="M740 150 Q740 105 795 100 Q850 105 850 150Z"/><rect x="740" y="148" width="110" height="42"/>
+ <rect x="0" y="165" width="1080" height="25"/>
+</g><g fill="#ffd166" opacity=".55"><path d="M520 160 Q520 135 540 132 Q560 135 560 160Z"/><path d="M450 160 Q450 142 462 140 Q474 142 474 160Z"/><path d="M606 160 Q606 142 618 140 Q630 142 630 160Z"/></g></svg>
+<div class="foot">
+ <div class="l"><b>Al Naeem Cargo ki taraf se</b><span>Aap sab ko Jumma Mubarak</span></div>
+ <div class="r"><span>Contact ke liye visit karein</span><b>alnaeemcargo.com</b></div>
+</div>
+</div></body></html>
