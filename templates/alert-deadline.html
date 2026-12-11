@@ -36,12 +36,17 @@ p b{color:#fff}
 .foot .r span{display:block;font-size:19px !important;color:#4a6b58}
 .foot .r b{display:block;font-size:36px !important;line-height:1.1 !important;color:#d62828;white-space:nowrap;margin-top:2px}
 
-/* ---- portrait 4:5 (1080x1350) for Instagram/Facebook profile grid: the grid crops ~35px each side, so keep all content inside the 60px margins ---- */
+/* ---- portrait 4:5 (1080x1350) for Instagram/Facebook profile grid: the grid crops ~35px each side, so keep all content inside the 60px margins. A small script at the end centres the content vertically ---- */
 body,.wrap{height:1350px !important}
-.wrap>.main,.wrap>h1,.wrap>.list,.wrap>.grid,.wrap>.x{margin-top:var(--shift,80px)}
-.art{position:absolute;left:60px;right:60px;bottom:168px;height:270px;background:url(carrier.svg) center bottom/contain no-repeat;opacity:.95}
+.wrap>.main,.wrap>h1,.wrap>.list,.wrap>.grid,.wrap>.x{margin-top:var(--shift,150px)}
 .band{position:absolute;left:0;right:0;bottom:150px;height:var(--band,0px);background-size:cover;background-position:center;display:none}
 .band.on{display:block}
+.pt{font-size:36px !important;margin-bottom:30px !important}
+.item{padding:22px 26px !important;margin-bottom:18px !important}
+.t b{font-size:32px !important}.t span{font-size:23px !important}
+.card{height:178px !important}.card b{font-size:31px !important}
+.box{padding:28px 30px !important}
+
 .band:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#063a20 0%,rgba(6,58,32,.35) 40%,rgba(6,58,32,.2) 100%)}
 </style></head><body><div class="wrap">
 <div class="stripes"></div>
@@ -57,9 +62,20 @@ body,.wrap{height:1350px !important}
   <div class="pt"><i>✔</i><span>31 Dec ke baad <b>challan / action</b> ho sakta hai</span></div>
  </div>
 </div>
-<div class="art"></div>
 <div class="foot">
  <div class="l"><b>Gaari Punjab bhejni hai?</b><span>Karachi · Lahore · Islamabad · Poora Pakistan</span></div>
  <div class="r"><span>Contact ke liye visit karein</span><b>alnaeemcargo.com</b></div>
 </div>
-</div></body></html>
+</div><script>/* ---- portrait centre: moves the main content so it sits in the middle between the header and the footer. Do not edit. ---- */
+(function(){
+ var wrap=document.querySelector('.wrap'); if(!wrap) return;
+ var skip=['top','tag','foot','band','stripes'];
+ var els=[].filter.call(wrap.children,function(e){return !skip.some(function(c){return e.classList.contains(c)}) && getComputedStyle(e).position==='absolute';});
+ if(!els.length) return;
+ els.forEach(function(e){e.style.marginTop='0px';});
+ var t=1e9,b=-1e9;els.forEach(function(e){var r=e.getBoundingClientRect();t=Math.min(t,r.top);b=Math.max(b,r.bottom);});
+ var TOP=200, BOT=wrap.clientHeight-150-30, dy=(TOP+(BOT-TOP-(b-t))/2)-t;
+ if(dy>0) els.forEach(function(e){e.style.transform='translateY('+dy+'px)';});
+})();
+</script>
+</body></html>
