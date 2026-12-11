@@ -35,6 +35,14 @@ p b{color:#fff}
 .foot .r{flex:0 0 auto;text-align:right}
 .foot .r span{display:block;font-size:19px !important;color:#4a6b58}
 .foot .r b{display:block;font-size:36px !important;line-height:1.1 !important;color:#d62828;white-space:nowrap;margin-top:2px}
+
+/* ---- portrait 4:5 (1080x1350) for Instagram/Facebook profile grid: the grid crops ~35px each side, so keep all content inside the 60px margins ---- */
+body,.wrap{height:1350px !important}
+.wrap>.main,.wrap>h1,.wrap>.list,.wrap>.grid,.wrap>.x{margin-top:var(--shift,80px)}
+.art{position:absolute;left:60px;right:60px;bottom:168px;height:270px;background:url(carrier.svg) center bottom/contain no-repeat;opacity:.95}
+.band{position:absolute;left:0;right:0;bottom:150px;height:var(--band,0px);background-size:cover;background-position:center;display:none}
+.band.on{display:block}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#063a20 0%,rgba(6,58,32,.35) 40%,rgba(6,58,32,.2) 100%)}
 </style></head><body><div class="wrap">
 <div class="stripes"></div>
 <div class="top"><div class="mark"><img src="anc-logo.png" style="width:118px"></div><div class="brand"><b>AL NAEEM CARGO</b><span>Car Carrier Service · Since 1998</span></div></div>
@@ -49,6 +57,7 @@ p b{color:#fff}
   <div class="pt"><i>✔</i><span>31 Dec ke baad <b>challan / action</b> ho sakta hai</span></div>
  </div>
 </div>
+<div class="art"></div>
 <div class="foot">
  <div class="l"><b>Gaari Punjab bhejni hai?</b><span>Karachi · Lahore · Islamabad · Poora Pakistan</span></div>
  <div class="r"><span>Contact ke liye visit karein</span><b>alnaeemcargo.com</b></div>
