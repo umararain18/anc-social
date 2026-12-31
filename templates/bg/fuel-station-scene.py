@@ -37,7 +37,7 @@ nt.links.new(n1.outputs[0],cr.inputs[0]);nt.links.new(cr.outputs[0],b.inputs['Ro
 n2=noise(45,6);bp=nt.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.12;bp.inputs['Distance'].default_value=.02
 nt.links.new(n2.outputs[0],bp.inputs['Height']);nt.links.new(bp.outputs[0],b.inputs['Normal']);g.data.materials.append(M)
 # canopy
-X,Y0,Y1=6.6,0,9;zc=5.1
+X,Y0,Y1=6.6,0,9;zc=7.3
 box(0,4.5,zc+.55,2*X-.1,8.9,1,CE)
 for sx,sy,px,py in[(2*X+.1,.12,0,Y0),(2*X+.1,.12,0,Y1),(.12,9.1,-X,4.5),(.12,9.1,X,4.5)]:
     box(px,py,zc+.62,sx,sy,.86,G);k=.03
@@ -45,11 +45,11 @@ for sx,sy,px,py in[(2*X+.1,.12,0,Y0),(2*X+.1,.12,0,Y1),(.12,9.1,-X,4.5),(.12,9.1
 for i in range(4):
     for j in range(3):
         x=-4.8+i*3.2;y=1.6+j*2.9
-        box(x,y,zc+.03,.75,.75,.04,LED,.01);area(x,y,zc-.03,.8,95,(1,.96,.88))
+        box(x,y,zc+.03,.75,.75,.04,LED,.01);area(x,y,zc-.03,.8,150,(1,.96,.88))
 # columns
 for x in(-4,4):
     for y in(2.4,6.8):
-        box(x,y,2.55,.42,.42,5.1,WP,.04);box(x,y,.75,.46,.46,1.1,GP,.04)
+        box(x,y,zc/2,.42,.42,zc,WP,.04);box(x,y,.75,.46,.46,1.1,GP,.04)
 # islands + pumps
 def pump(x,y):
     box(x,y,.98,1.0,.56,1.55,WP,.06);box(x,y,.45,1.03,.59,.5,GP,.05);box(x,y,2.0,1.12,.64,.52,GP,.07)
@@ -82,7 +82,7 @@ for i in range(7):
 # roof sign
 c=bpy.data.curves.new('t','FONT');c.body='FUEL UPDATE';c.font=bpy.data.fonts.load('/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf')
 c.size=1.75;c.extrude=.09;c.bevel_depth=.012;c.align_x='CENTER';c.space_character=1.06
-o=bpy.data.objects.new('t',c);o.location=(0,.35,zc+1.32);o.rotation_euler=(math.pi/2,0,0);c.materials.append(mat('sign',(1,.42,.03),.3,0,2.3));S.collection.objects.link(o)
+o=bpy.data.objects.new('t',c);o.location=(0,.35,zc+1.32);o.rotation_euler=(math.pi/2,0,0);c.materials.append(mat('sign',(1,.27,.0),.3,0,1.5));S.collection.objects.link(o)
 for x in(-2.4,-.9,.9,2.4):cyl(x,.62,zc+1.7,.035,1.2,ST)
 box(0,.5,zc+1.36,8.6,.08,.05,ST)
 # distant bokeh lights
@@ -94,7 +94,7 @@ w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Backgro
 # camera
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);S.collection.objects.link(co);S.camera=co
 co.location=(-6.2,-17.5,1.35);t=Vector((-.15,2,3.3));d=t-co.location;co.rotation_euler=(math.pi/2,0,-math.atan2(d.x,d.y))
-cam.sensor_fit='HORIZONTAL';cam.lens=46.5;cam.shift_y=.105;cam.dof.use_dof=True;cam.dof.focus_distance=20;cam.dof.aperture_fstop=1.4
+cam.sensor_fit='HORIZONTAL';cam.lens=46.5;cam.shift_y=.277;cam.dof.use_dof=True;cam.dof.focus_distance=20;cam.dof.aperture_fstop=1.4
 S.render.engine='CYCLES';S.cycles.samples=spp;S.cycles.use_denoising=True;S.cycles.max_bounces=6;S.cycles.device='CPU'
 S.render.resolution_x=1080;S.render.resolution_y=1350;S.render.resolution_percentage=pc
 S.view_settings.view_transform='AgX'
