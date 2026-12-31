@@ -1,83 +1,44 @@
 <!DOCTYPE html>
+<!-- ANC FUEL PRICE template (PakWheels-inspired night station, original 3D artwork). Daily: edit ONLY the DATA block (date, head, sub, petrol, diesel). date = the day the rate applies. Do not add bullets, photos or bands; the picture is built in. -->
 <html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;font-weight:400;src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:Poppins;font-weight:400;src:url(fonts/Poppins-Regular.ttf)}
+@font-face{font-family:Poppins;font-weight:500;src:url(fonts/Poppins-Medium.ttf)}
+@font-face{font-family:Poppins;font-weight:600 700;src:url(fonts/Poppins-Bold.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1080px;font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif;overflow:hidden}
-.wrap{position:relative;width:1080px;height:1080px;background:
- radial-gradient(circle at 85% 20%,rgba(255,255,255,.08) 0 180px,transparent 181px),
- radial-gradient(circle at 10% 95%,rgba(214,40,40,.18) 0 260px,transparent 261px),
- linear-gradient(160deg,#0e7a43 0%,#0a5a32 45%,#063a20 100%);color:#fff}
-.stripes{position:absolute;left:0;right:0;top:300px;height:16px;background:repeating-linear-gradient(90deg,#ffd166 0 60px,transparent 60px 90px);opacity:.35}
-.top{position:absolute;left:60px;top:56px;display:flex;align-items:center;gap:20px}
-.mark{width:140px;height:112px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:32px;color:#0b6b3a;letter-spacing:-1px;border-bottom:8px solid #d62828}
-.brand b{display:block;font-size:40px;letter-spacing:1px}
-.brand span{font-size:18px;color:#cfe9d9;white-space:nowrap}
-.tag{position:absolute;right:60px;top:80px;background:#d62828;font-weight:800;font-size:24px;padding:12px 24px;border-radius:40px;letter-spacing:2px}
-.main{position:absolute;left:60px;right:60px;top:360px}
-.kicker{font-size:32px;font-weight:800;color:#ffd166;letter-spacing:3px;margin-bottom:18px}
-h1{font-size:92px;line-height:1.02;font-weight:900}
-h1 em{font-style:normal;color:#ff7a7a}
-p{font-size:32px;line-height:1.45;margin-top:30px;color:#e8f5ec}
-p b{color:#fff}
-.foot{gap:24px;position:absolute;left:0;right:0;bottom:0;height:160px;background:#fff;color:#0a5a32;display:flex;align-items:center;justify-content:space-between;padding:0 60px;border-top:8px solid #d62828}
-.foot .l b{display:block;font-size:30px;white-space:nowrap}
-.foot .l span{font-size:19px;color:#4a6b58;white-space:nowrap}
-.foot .r{text-align:right}
-.foot .r span{font-size:21px;color:#4a6b58}
-.foot .r b{display:block;line-height:1.05;font-size:38px;color:#d62828;white-space:nowrap}
-.pt{font-size:33px;margin-bottom:20px;display:flex;align-items:center;gap:18px;color:#e8f5ec}.pt i{font-style:normal;flex:none;width:46px;height:46px;border-radius:50%;background:#ffd166;color:#063a20;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center}.pt b{color:#fff}.stripes{display:none}.box{flex:1;background:#fff;color:#063a20;border-radius:22px;padding:22px 28px;border-bottom:8px solid #d62828}.box span{font-size:22px;font-weight:800;letter-spacing:2px;color:#4a6b58}.box b{display:block;font-size:72px;font-weight:900;margin:4px 0}.box em{font-style:normal;font-size:26px;font-weight:800}.up{color:#d62828}.dn{color:#0e7a43}
-/* ---- shared alignment (all templates) ---- */
-.top{top:56px !important;left:60px !important}
-.tag{top:84px !important;right:60px !important}
-.foot{height:150px !important;padding:0 60px !important;gap:32px !important;display:flex !important;align-items:center !important;justify-content:space-between !important}
-.foot .l{flex:1 1 auto;min-width:0;overflow:hidden}
-.foot .l b{font-size:28px !important;white-space:nowrap}
-.foot .l span{font-size:19px !important;white-space:nowrap;display:block;margin-top:4px}
-.foot .r{flex:0 0 auto;text-align:right}
-.foot .r span{display:block;font-size:19px !important;color:#4a6b58}
-.foot .r b{display:block;font-size:36px !important;line-height:1.1 !important;color:#d62828;white-space:nowrap;margin-top:2px}
-
-/* ---- portrait 4:5 (1080x1350) for Instagram/Facebook profile grid: the grid crops ~35px each side, so keep all content inside the 60px margins. A small script at the end centres the content vertically ---- */
-body,.wrap{height:1350px !important}
-.wrap>.main,.wrap>h1,.wrap>.list,.wrap>.grid,.wrap>.x{margin-top:var(--shift,150px)}
-.band{position:absolute;left:0;right:0;bottom:150px;height:var(--band,0px);background-size:cover;background-position:center;display:none}
-.band.on{display:block}
-.pt{font-size:36px !important;margin-bottom:30px !important}
-.item{padding:22px 26px !important;margin-bottom:18px !important}
-.t b{font-size:32px !important}.t span{font-size:23px !important}
-.card{height:178px !important}.card b{font-size:31px !important}
-.box{padding:28px 30px !important}
-
-.band:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#063a20 0%,rgba(6,58,32,.35) 40%,rgba(6,58,32,.2) 100%)}
-</style></head><body><div class="wrap">
-<div class="stripes"></div>
-<div class="top"><div class="mark"><img src="anc-logo.png" style="width:118px"></div><div class="brand"><b>AL NAEEM CARGO</b><span>Trusted Name in Vehicle Transportation Since 1998</span></div></div>
-<div class="tag" style="background:#ffd166;color:#063a20">⛽ FUEL UPDATE</div>
-<div class="main" style="top:230px">
- <div class="kicker">AAJ KI QEEMAT · 8 DEC 2026</div>
- <h1 style="font-size:70px">Petrol aur Diesel<br><em>ka aaj ka rate</em></h1>
- <div style="display:flex;gap:24px;margin-top:34px">
-  <div class="box"><span>PETROL</span><b>Rs 315</b><em class="up">▲ Rs 2 / litre</em></div>
-  <div class="box"><span>HIGH SPEED DIESEL</span><b>Rs 341</b><em class="dn" style="color:#4a6b58">● Koi tabdeeli nahi</em></div>
- </div>
- <div style="margin-top:30px">
-  <div class="pt"><i>✔</i><span>Naya rate: <b>8 December se lagu</b></span></div>
-  <div class="pt"><i>✔</i><span>Is hafte petrol <b>Rs 4 mehnga</b> (311 → 315)</span></div>
- </div>
-</div>
-<div class="foot">
- <div class="l"><b>Gaari bhejni hai? Hum hain na!</b><span>Karachi · Lahore · Islamabad · Poora Pakistan</span></div>
- <div class="r"><span>Contact ke liye visit karein</span><b>alnaeemcargo.com</b></div>
-</div>
-</div><script>/* ---- portrait centre: moves the main content so it sits in the middle between the header and the footer. Do not edit. ---- */
-(function(){
- var wrap=document.querySelector('.wrap'); if(!wrap) return;
- var skip=['top','tag','foot','band','stripes'];
- var els=[].filter.call(wrap.children,function(e){return !skip.some(function(c){return e.classList.contains(c)}) && getComputedStyle(e).position==='absolute';});
- if(!els.length) return;
- els.forEach(function(e){e.style.marginTop='0px';});
- var t=1e9,b=-1e9;els.forEach(function(e){var r=e.getBoundingClientRect();t=Math.min(t,r.top);b=Math.max(b,r.bottom);});
- var band=wrap.querySelector('.band.on'); var TOP=200, BOT=(band?band.offsetTop:wrap.clientHeight-150)-30, dy=(TOP+(BOT-TOP-(b-t))/2)-t;
- if(dy!==0) els.forEach(function(e){e.style.transform='translateY('+dy+'px)';});
-})();
-</script>
-</body></html>
+body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Poppins,Arial,sans-serif;color:#fff;background:#03170d url(bg/fuel-station.jpg) center/1080px 1350px}
+body:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,22,12,.75) 0,rgba(2,22,12,.25) 27%,transparent 36%,transparent 64%,rgba(2,18,10,.72) 76%,rgba(2,18,10,.9))}
+.hd{position:absolute;left:60px;right:60px;top:40px;display:flex;align-items:center;gap:18px}
+.hd .lg{background:#fff;border-radius:14px;width:104px;height:80px;display:flex;align-items:center;justify-content:center;border-bottom:5px solid #d62828}.hd img{width:88px}
+.hd b{display:block;font-size:29px;line-height:1.2;letter-spacing:.5px}.hd i{font-style:normal;font-size:18px;color:#d8eee1;white-space:nowrap}
+.dt{margin-left:auto;background:#d62828;border-radius:10px;padding:10px 20px;font-weight:700;font-size:24px;white-space:nowrap}
+h1{position:absolute;left:60px;right:60px;top:132px;height:186px;display:flex;align-items:center;justify-content:center;font:400 170px/1 Anton;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.6)}h1 em{font-style:normal;color:#ffc93c}
+.sub{position:absolute;left:60px;right:60px;top:318px;text-align:center;font-size:33px;font-weight:600;white-space:nowrap}
+.cs{position:absolute;left:60px;right:60px;top:950px;display:flex;gap:24px}
+.c{flex:1 1 0;min-width:0;height:264px;border-radius:22px;background:rgba(3,30,17,.88);border:2px solid rgba(255,255,255,.22);padding:14px 28px;position:relative}
+.c.hot{background:#ffc93c;border-color:#ffc93c;color:#06301b}
+.n{font-weight:700;font-size:27px;letter-spacing:.5px}
+.v{height:154px;white-space:nowrap;font:400 142px/1.08 Anton;display:flex;align-items:baseline;gap:14px}.v.dec{font-size:104px;line-height:154px;gap:10px}.v small{font:600 34px Poppins}.v u{text-decoration:none;font:500 25px Poppins;opacity:.85}
+.f{display:flex;align-items:center;justify-content:space-between;font-size:26px;font-weight:600}.f s{text-decoration-thickness:3px;opacity:.8}
+.f span{border-radius:9px;padding:5px 16px;font-weight:700;font-size:26px;background:rgba(255,255,255,.16)}.f .dn{background:#0a6b3a;color:#fff}.f .up{background:#d62828;color:#fff}
+.ft{position:absolute;left:0;right:0;bottom:0;height:112px;background:#fff;border-top:7px solid #d62828;color:#0a5a32;display:flex;align-items:center;justify-content:space-between;padding:0 60px}
+.ft b{font-size:27px}.ft strong{font-size:39px;color:#d62828}
+</style></head><body>
+<div class="hd"><div class="lg"><img src="anc-logo.png"></div><div><b>AL NAEEM CARGO</b><i>Trusted Name in Vehicle Transportation Since 1998</i></div><div class="dt" id="dt"></div></div>
+<h1 id="h"></h1><div class="sub" id="s"></div><div class="cs" id="c"></div>
+<div class="ft"><b>Car Carrier &amp; Car Recovery</b><strong>alnaeemcargo.com</strong></div>
+<script>
+/* ===== DATA: change daily ===== */
+const D={
+ date:"31 DEC 2026",
+ head:"DIESEL <em>Rs 2 SASTA</em>",          // <em> = yellow
+ sub:"Petrol ka rate wahi, koi change nahi",
+ petrol:{old:306,now:306},
+ diesel:{old:313,now:311}
+};
+/* ===== do not edit below: change, arrow and highlight are worked out from old/now ===== */
+dt.textContent=D.date;h.innerHTML='<span>'+D.head+'</span>';s.textContent=D.sub;
+const card=(n,p)=>{const d=+(p.now-p.old).toFixed(2);return `<div class="c ${d?'hot':''}"><div class="n">${n}</div><div class="v ${p.now%1?'dec':''}"><small>Rs</small>${p.now}<u>/ litre</u></div><div class="f">${d?`<div>Pehle <s>Rs ${p.old}</s></div><span class="${d<0?'dn':'up'}">${d<0?'▼':'▲'} Rs ${Math.abs(d)}</span>`:`<div>Pehle Rs ${p.old}</div><span>No change</span>`}</div></div>`};
+c.innerHTML=card('PETROL',D.petrol)+card('HIGH SPEED DIESEL',D.diesel);
+document.fonts.load('170px Anton').then(()=>{let z=170;const e=h.firstChild;while(e.offsetWidth>960&&z>60)h.style.fontSize=(z-=2)+'px'});
+</script></body></html>
