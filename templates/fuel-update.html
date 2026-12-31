@@ -20,6 +20,8 @@ body:before{content:"";position:absolute;inset:0;background:linear-gradient(180d
 .grp{position:absolute;left:60px;width:960px;top:675px;transform:translateY(-50%)}
 .grp:before{content:"";position:absolute;left:-60px;right:-60px;top:-70px;height:350px;background:linear-gradient(180deg,transparent,rgba(2,24,13,.86) 26%,rgba(2,24,13,.86) 60%,transparent)}
 h1{position:relative;width:max-content;text-align:center;font-weight:700;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.6);margin-bottom:22px}h1 span{display:inline-flex;align-items:center;gap:14px;line-height:1.2}h1 span{font-size:50px;font-weight:700}h1 em{font-style:normal;font-size:56px;line-height:1;background:#0b8a47;color:#fff;border-radius:11px;padding:7px 16px 4px;text-shadow:none}h1 em.inc{background:#d62828}h1 div+div{margin-top:12px}
+/* both prices changed: names, boxes and text sit in 3 shared columns, so both boxes are the same size and exactly aligned */
+h1 .two{display:inline-grid;grid-template-columns:auto auto auto;gap:14px 16px;align-items:center;text-align:left}h1 .two em{text-align:center}
 table{position:relative;width:960px;height:282px;border-collapse:separate;border-spacing:0;border-radius:18px;overflow:hidden;table-layout:fixed;backdrop-filter:blur(5px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
 th{background:rgba(214,40,40,.86);height:66px;font-size:26px;font-weight:700;white-space:nowrap}
 td{background:rgba(255,255,255,.82);color:#06301b;height:108px;text-align:center;font-weight:700;font-size:42px;white-space:nowrap}
@@ -44,7 +46,8 @@ const D={
 /* ===== do not edit below: difference, arrow and colour are worked out from old/now ===== */
 dt.textContent=D.date;const say=(n,p)=>{const d=+(p.now-p.old).toFixed(2);return d?`${n} <em class="${d>0?'inc':''}">Rs ${Math.abs(d)}</em> ${d<0?'sasta':'mehnga'} ho gaya`:''};
 const P=say('Petrol',D.petrol),Z=say('Diesel',D.diesel),L=P&&Z?[P,Z]:P?[P,'Diesel ki price mein koi change nahi']:Z?[Z,'Petrol ki price mein koi change nahi']:['Petrol aur diesel ki price','mein aaj koi change nahi'];
-h.innerHTML=L.map(x=>`<div><span>${x}</span></div>`).join('');
+const cells=x=>x.replace(/^(\w+) /,'<b>$1</b>').replace(/<\/em> (.*)$/,'</em><b>$1</b>');
+h.innerHTML=P&&Z?`<span class="two">${cells(P)}${cells(Z)}</span>`:L.map(x=>`<div><span>${x}</span></div>`).join('');
 const row=(n,t,p)=>{const d=+(p.now-p.old).toFixed(2);return `<tr><td>${n}<small>${t}</small></td><td class="o">Rs ${p.old}</td><td class="n">${p.now}</td><td><i class="${d<0?'dn':d>0?'up':''}">${d<0?'▼ ':d>0?'▲ ':''}Rs ${Math.abs(d)}</i></td></tr>`};
 c.innerHTML='<tr><th>PRODUCT</th><th>OLD PRICE</th><th>NEW PRICE</th><th>DIFFERENCE</th></tr>'+row('Petrol','Super · per litre',D.petrol)+row('Diesel','High Speed · per litre',D.diesel);
 document.fonts.load('700 88px Poppins').then(()=>{let z=50;const a=[...h.querySelectorAll("span")];while(a.some(e=>e.offsetWidth>960)&&z>34){z-=2;a.forEach(e=>e.style.fontSize=z+'px')}});
