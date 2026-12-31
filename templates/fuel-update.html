@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ANC FUEL PRICE template (PakWheels-inspired night station, original 3D artwork). Daily: edit ONLY the DATA block (date, head, sub, petrol, diesel). date = the day the rate applies. Do not add bullets, photos or bands; the picture is built in. -->
+<!-- ANC FUEL PRICE template (PakWheels-inspired night station, original 3D artwork). Daily: edit ONLY the DATA block (date, kicker, head, petrol, diesel). date = the day the rate applies. Do not add bullets, photos or bands; the picture is built in. -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:Anton;font-weight:400;src:url(fonts/Anton-Regular.ttf)}
 @font-face{font-family:Poppins;font-weight:400;src:url(fonts/Poppins-Regular.ttf)}
@@ -12,33 +12,32 @@ body:before{content:"";position:absolute;inset:0;background:linear-gradient(180d
 .hd .lg{background:#fff;border-radius:14px;width:104px;height:80px;display:flex;align-items:center;justify-content:center;border-bottom:5px solid #d62828}.hd img{width:88px}
 .hd b{display:block;font-size:29px;line-height:1.2;letter-spacing:.5px}.hd i{font-style:normal;font-size:18px;color:#d8eee1;white-space:nowrap}
 .dt{margin-left:auto;background:#d62828;border-radius:10px;padding:10px 20px;font-weight:700;font-size:24px;white-space:nowrap}
-h1{position:absolute;left:60px;right:60px;top:132px;height:186px;display:flex;align-items:center;justify-content:center;font:400 170px/1 Anton;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.6)}h1 em{font-style:normal;color:#ffc93c}
-.sub{position:absolute;left:60px;right:60px;top:318px;text-align:center;font-size:33px;font-weight:600;white-space:nowrap}
-.cs{position:absolute;left:60px;right:60px;top:950px;display:flex;gap:24px}
-.c{flex:1 1 0;min-width:0;height:264px;border-radius:22px;background:rgba(3,30,17,.88);border:2px solid rgba(255,255,255,.22);padding:14px 28px;position:relative}
-.c.hot{background:#ffc93c;border-color:#ffc93c;color:#06301b}
-.n{font-weight:700;font-size:27px;letter-spacing:.5px}
-.v{height:154px;white-space:nowrap;font:400 142px/1.08 Anton;display:flex;align-items:baseline;gap:14px}.v.dec{font-size:104px;line-height:154px;gap:10px}.v small{font:600 34px Poppins}.v u{text-decoration:none;font:500 25px Poppins;opacity:.85}
-.f{display:flex;align-items:center;justify-content:space-between;font-size:26px;font-weight:600}.f s{text-decoration-thickness:3px;opacity:.8}
-.f span{border-radius:9px;padding:5px 16px;font-weight:700;font-size:26px;background:rgba(255,255,255,.16)}.f .dn{background:#0a6b3a;color:#fff}.f .up{background:#d62828;color:#fff}
+.k{position:absolute;left:60px;right:60px;top:142px;text-align:center;font-weight:700;font-size:28px;letter-spacing:3px;color:#ffc93c;white-space:nowrap}
+h1{position:absolute;left:60px;right:60px;top:180px;text-align:center;font:700 84px/1.12 Poppins;white-space:nowrap;text-shadow:0 5px 26px rgba(0,0,0,.6)}h1 span{display:inline-block}h1 em{font-style:normal;color:#ffc93c}
+table{position:absolute;left:60px;top:936px;width:960px;height:282px;border-collapse:separate;border-spacing:0;table-layout:fixed;border-radius:18px;overflow:hidden;background:#fff;color:#06301b;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+th{background:#d62828;color:#fff;font-weight:700;font-size:26px;height:66px;text-align:center}th:first-child,td:first-child{text-align:left;padding-left:30px;width:31%}
+td{text-align:center;font-weight:700;font-size:40px;height:108px;white-space:nowrap}tr+tr+tr td{border-top:2px solid #cfdcd4}
+td:first-child{font-size:36px}td small{display:block;font-weight:500;font-size:21px;color:#4a6b58;line-height:1.1}
+td.o{font-weight:500;color:#4a6b58}td.n{font-size:50px;background:#e6f3ea}
+td i{font-style:normal;display:inline-block;border-radius:10px;padding:5px 18px;font-size:33px;background:#e4e9e6;color:#4a6b58}td i.dn{background:#0a6b3a;color:#fff}td i.up{background:#d62828;color:#fff}
 .ft{position:absolute;left:0;right:0;bottom:0;height:112px;background:#fff;border-top:7px solid #d62828;color:#0a5a32;display:flex;align-items:center;justify-content:space-between;padding:0 60px}
 .ft b{font-size:27px}.ft strong{font-size:39px;color:#d62828}
 </style></head><body>
 <div class="hd"><div class="lg"><img src="anc-logo.png"></div><div><b>AL NAEEM CARGO</b><i>Trusted Name in Vehicle Transportation Since 1998</i></div><div class="dt" id="dt"></div></div>
-<h1 id="h"></h1><div class="sub" id="s"></div><div class="cs" id="c"></div>
+<div class="k" id="k"></div><h1 id="h"></h1><table id="c"></table>
 <div class="ft"><b>Car Carrier &amp; Car Recovery</b><strong>alnaeemcargo.com</strong></div>
 <script>
 /* ===== DATA: change daily ===== */
 const D={
  date:"31 DEC 2026",
- head:"DIESEL <em>Rs 2 SASTA</em>",          // <em> = yellow
- sub:"Petrol ka rate wahi, koi change nahi",
+ kicker:"OGRA RATES · AAJ KI QEEMAT",
+ head:"Diesel phir sasta<br><em>ab Rs 311 per litre</em>",   // 2 short lines, Roman Urdu + English; <em> = yellow
  petrol:{old:306,now:306},
  diesel:{old:313,now:311}
 };
-/* ===== do not edit below: change, arrow and highlight are worked out from old/now ===== */
-dt.textContent=D.date;h.innerHTML='<span>'+D.head+'</span>';s.textContent=D.sub;
-const card=(n,p)=>{const d=+(p.now-p.old).toFixed(2);return `<div class="c ${d?'hot':''}"><div class="n">${n}</div><div class="v ${p.now%1?'dec':''}"><small>Rs</small>${p.now}<u>/ litre</u></div><div class="f">${d?`<div>Pehle <s>Rs ${p.old}</s></div><span class="${d<0?'dn':'up'}">${d<0?'▼':'▲'} Rs ${Math.abs(d)}</span>`:`<div>Pehle Rs ${p.old}</div><span>No change</span>`}</div></div>`};
-c.innerHTML=card('PETROL',D.petrol)+card('HIGH SPEED DIESEL',D.diesel);
-document.fonts.load('170px Anton').then(()=>{let z=170;const e=h.firstChild;while(e.offsetWidth>960&&z>60)h.style.fontSize=(z-=2)+'px'});
+/* ===== do not edit below: difference and colours are worked out from old/now ===== */
+dt.textContent=D.date;k.textContent=D.kicker;h.innerHTML='<span>'+D.head+'</span>';
+const row=(n,m,p)=>{const d=+(p.now-p.old).toFixed(2);return `<tr><td>${n}<small>${m}</small></td><td class="o">Rs ${p.old}</td><td class="n" ${p.now%1?'style="font-size:38px"':''}>Rs ${p.now}</td><td><i class="${d<0?'dn':d>0?'up':''}">${d<0?'▼ Rs '+-d:d>0?'▲ Rs '+d:'Rs 0'}</i></td></tr>`};
+c.innerHTML='<tr><th>Product</th><th>Old Price</th><th>New Price</th><th>Difference</th></tr>'+row('Petrol','Super · per litre',D.petrol)+row('Diesel','High Speed · per litre',D.diesel);
+document.fonts.ready.then(()=>{let z=84;const e=h.firstChild;while(e.offsetWidth>960&&z>50)h.style.fontSize=(z-=2)+'px'});
 </script></body></html>
