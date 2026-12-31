@@ -13,13 +13,15 @@ body:before{content:"";position:absolute;inset:0;background:linear-gradient(180d
 .hd b{display:block;font-size:29px;line-height:1.2;letter-spacing:.5px}.hd i{font-style:normal;font-size:18px;color:#d8eee1;white-space:nowrap}
 .dt{margin-left:auto;background:#d62828;border-radius:10px;padding:10px 20px;font-weight:700;font-size:24px;white-space:nowrap}
 .k{position:absolute;left:60px;right:60px;top:142px;text-align:center;font-weight:700;font-size:28px;letter-spacing:3px;color:#ffc93c;white-space:nowrap}
-h1{position:absolute;left:60px;right:60px;top:180px;text-align:center;font:700 84px/1.12 Poppins;white-space:nowrap;text-shadow:0 5px 26px rgba(0,0,0,.6)}h1 span{display:inline-block}h1 em{font-style:normal;color:#ffc93c}
-table{position:absolute;left:60px;top:936px;width:960px;height:282px;border-collapse:separate;border-spacing:0;table-layout:fixed;border-radius:18px;overflow:hidden;background:#fff;color:#06301b;box-shadow:0 14px 40px rgba(0,0,0,.45)}
-th{background:#d62828;color:#fff;font-weight:700;font-size:26px;height:66px;text-align:center}th:first-child,td:first-child{text-align:left;padding-left:30px;width:31%}
-td{text-align:center;font-weight:700;font-size:40px;height:108px;white-space:nowrap}tr+tr+tr td{border-top:2px solid #cfdcd4}
-td:first-child{font-size:36px}td small{display:block;font-weight:500;font-size:21px;color:#4a6b58;line-height:1.1}
-td.o{font-weight:500;color:#4a6b58}td.n{font-size:50px;background:#e6f3ea}
-td i{font-style:normal;display:inline-block;border-radius:10px;padding:5px 18px;font-size:33px;background:#e4e9e6;color:#4a6b58}td i.dn{background:#0a6b3a;color:#fff}td i.up{background:#d62828;color:#fff}
+h1{position:absolute;left:60px;right:60px;top:142px;height:226px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-weight:700;font-size:88px;line-height:1.2;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.6)}h1 em{font-style:normal;color:#ffc93c}
+table{position:absolute;left:60px;top:938px;width:960px;height:282px;border-collapse:separate;border-spacing:0;border-radius:18px;overflow:hidden;table-layout:fixed;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+th{background:#d62828;height:66px;font-size:26px;font-weight:700;white-space:nowrap}
+td{background:#fff;color:#06301b;height:108px;text-align:center;font-weight:700;font-size:42px;white-space:nowrap}
+tr+tr+tr td{border-top:2px solid #cfdcd4;background:#eef5f0}
+th:first-child,td:first-child{text-align:left;padding-left:32px;width:290px}td:first-child{font-size:36px;line-height:1.1}
+td small{display:block;font-size:19px;font-weight:500;color:#4a6b58}
+td.o{color:#5d6f65;font-weight:500}td.n{font:400 68px/1 Anton}
+td i{font-style:normal;display:inline-block;border-radius:10px;padding:6px 18px;font-size:32px;background:#dfe8e2;color:#3c5347}td i.dn{background:#0a6b3a;color:#fff}td i.up{background:#d62828;color:#fff}
 .ft{position:absolute;left:0;right:0;bottom:0;height:112px;background:#fff;border-top:7px solid #d62828;color:#0a5a32;display:flex;align-items:center;justify-content:space-between;padding:0 60px}
 .ft b{font-size:27px}.ft strong{font-size:39px;color:#d62828}
 </style></head><body>
@@ -30,14 +32,14 @@ td i{font-style:normal;display:inline-block;border-radius:10px;padding:5px 18px;
 /* ===== DATA: change daily ===== */
 const D={
  date:"31 DEC 2026",
- kicker:"OGRA RATES · AAJ KI QEEMAT",
- head:"Diesel phir sasta<br><em>ab Rs 311 per litre</em>",   // 2 short lines, Roman Urdu + English; <em> = yellow
+ line1:"Diesel phir sasta:",        // white line: the news in plain words
+ line2:"ab Rs 311 per litre",       // yellow line: the number people want
  petrol:{old:306,now:306},
  diesel:{old:313,now:311}
 };
-/* ===== do not edit below: difference and colours are worked out from old/now ===== */
-dt.textContent=D.date;k.textContent=D.kicker;h.innerHTML='<span>'+D.head+'</span>';
-const row=(n,m,p)=>{const d=+(p.now-p.old).toFixed(2);return `<tr><td>${n}<small>${m}</small></td><td class="o">Rs ${p.old}</td><td class="n" ${p.now%1?'style="font-size:38px"':''}>Rs ${p.now}</td><td><i class="${d<0?'dn':d>0?'up':''}">${d<0?'▼ Rs '+-d:d>0?'▲ Rs '+d:'Rs 0'}</i></td></tr>`};
-c.innerHTML='<tr><th>Product</th><th>Old Price</th><th>New Price</th><th>Difference</th></tr>'+row('Petrol','Super · per litre',D.petrol)+row('Diesel','High Speed · per litre',D.diesel);
-document.fonts.ready.then(()=>{let z=84;const e=h.firstChild;while(e.offsetWidth>960&&z>50)h.style.fontSize=(z-=2)+'px'});
+/* ===== do not edit below: difference, arrow and colour are worked out from old/now ===== */
+dt.textContent=D.date;h.innerHTML=`<span>${D.line1}</span><em>${D.line2}</em>`;
+const row=(n,t,p)=>{const d=+(p.now-p.old).toFixed(2);return `<tr><td>${n}<small>${t}</small></td><td class="o">Rs ${p.old}</td><td class="n">${p.now}</td><td><i class="${d<0?'dn':d>0?'up':''}">${d<0?'▼ ':d>0?'▲ ':''}Rs ${Math.abs(d)}</i></td></tr>`};
+c.innerHTML='<tr><th>PRODUCT</th><th>OLD PRICE</th><th>NEW PRICE</th><th>DIFFERENCE</th></tr>'+row('Petrol','Super · per litre',D.petrol)+row('Diesel','High Speed · per litre',D.diesel);
+document.fonts.load('700 88px Poppins').then(()=>{let z=88;while([...h.children].some(e=>e.offsetWidth>960)&&z>50)h.style.fontSize=(z-=2)+'px'});
 </script></body></html>
