@@ -37,7 +37,7 @@ nt.links.new(n1.outputs[0],cr.inputs[0]);nt.links.new(cr.outputs[0],b.inputs['Ro
 n2=noise(45,6);bp=nt.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.12;bp.inputs['Distance'].default_value=.02
 nt.links.new(n2.outputs[0],bp.inputs['Height']);nt.links.new(bp.outputs[0],b.inputs['Normal']);g.data.materials.append(M)
 # canopy
-X,Y0,Y1=6.6,0,9;zc=7.3
+X,Y0,Y1=6.6,0,9;zc=9.6
 box(0,4.5,zc+.55,2*X-.1,8.9,1,CE)
 for sx,sy,px,py in[(2*X+.1,.12,0,Y0),(2*X+.1,.12,0,Y1),(.12,9.1,-X,4.5),(.12,9.1,X,4.5)]:
     box(px,py,zc+.62,sx,sy,.86,G);k=.03
@@ -45,7 +45,7 @@ for sx,sy,px,py in[(2*X+.1,.12,0,Y0),(2*X+.1,.12,0,Y1),(.12,9.1,-X,4.5),(.12,9.1
 for i in range(4):
     for j in range(3):
         x=-4.8+i*3.2;y=1.6+j*2.9
-        box(x,y,zc+.03,.75,.75,.04,LED,.01);area(x,y,zc-.03,.8,150,(1,.96,.88))
+        box(x,y,zc+.03,.75,.75,.04,LED,.01);area(x,y,zc-.03,.8,230,(1,.96,.88))
 # columns
 for x in(-4,4):
     for y in(2.4,6.8):
