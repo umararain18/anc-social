@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<!-- ANC FUEL PRICE template (PakWheels-inspired night station, original 3D artwork). Daily: edit ONLY the DATA block (date, kicker, head, petrol, diesel). date = the day the rate applies. Do not add bullets, photos or bands; the picture is built in. -->
+<!-- ANC FUEL PRICE template. LOCKED: Umar approved this exact design on 1 Jan 2027 (PKT) for every fuel price post.
+     Change ONLY the DATA block near the end: date + old/now prices. The two headline lines, the highlighted amount, arrows and colours are written automatically.
+     Do NOT change layout, colours, fonts, footer or picture; do NOT add bullets, a kicker, photos or bands (the general design steps for other templates do not apply here).
+     date = the day the rate applies; old = the previous day's official OGRA price, now = the new one. -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:Anton;font-weight:400;src:url(fonts/Anton-Regular.ttf)}
 @font-face{font-family:Poppins;font-weight:400;src:url(fonts/Poppins-Regular.ttf)}
@@ -16,7 +19,7 @@ body:before{content:"";position:absolute;inset:0;background:linear-gradient(180d
 /* headline + sub + table are ONE block, left aligned, centred on the post */
 .grp{position:absolute;left:60px;width:960px;top:675px;transform:translateY(-50%)}
 .grp:before{content:"";position:absolute;left:-60px;right:-60px;top:-70px;height:350px;background:linear-gradient(180deg,transparent,rgba(2,24,13,.86) 26%,rgba(2,24,13,.86) 60%,transparent)}
-h1{position:relative;width:max-content;text-align:center;font-weight:700;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.6);margin-bottom:22px}h1 span{display:inline-flex;align-items:center;gap:14px;line-height:1.2}h1 span,h1 p{font-size:50px;font-weight:700}h1 em{font-style:normal;font-size:56px;line-height:1;background:#0b8a47;color:#fff;border-radius:11px;padding:7px 16px 4px;text-shadow:none}h1 p{line-height:1.25;margin-top:12px}
+h1{position:relative;width:max-content;text-align:center;font-weight:700;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.6);margin-bottom:22px}h1 span{display:inline-flex;align-items:center;gap:14px;line-height:1.2}h1 span{font-size:50px;font-weight:700}h1 em{font-style:normal;font-size:56px;line-height:1;background:#0b8a47;color:#fff;border-radius:11px;padding:7px 16px 4px;text-shadow:none}h1 em.inc{background:#d62828}h1 div+div{margin-top:12px}
 table{position:relative;width:960px;height:282px;border-collapse:separate;border-spacing:0;border-radius:18px;overflow:hidden;table-layout:fixed;backdrop-filter:blur(5px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
 th{background:rgba(214,40,40,.86);height:66px;font-size:26px;font-weight:700;white-space:nowrap}
 td{background:rgba(255,255,255,.82);color:#06301b;height:108px;text-align:center;font-weight:700;font-size:42px;white-space:nowrap}
@@ -35,14 +38,14 @@ td i{font-style:normal;display:inline-block;border-radius:10px;padding:6px 18px;
 /* ===== DATA: change daily ===== */
 const D={
  date:"31 DEC 2026",
- head:"Diesel <em>Rs 2</em> sasta ho gaya",        // only the amount goes in <em> (slightly bigger, theme-green highlight); do not repeat the per-litre price
- sub:"Petrol ki price mein koi change nahi",
  petrol:{old:306,now:306},
  diesel:{old:313,now:311}
 };
 /* ===== do not edit below: difference, arrow and colour are worked out from old/now ===== */
-dt.textContent=D.date;h.innerHTML=`<span>${D.head}</span><p>${D.sub}</p>`;
+dt.textContent=D.date;const say=(n,p)=>{const d=+(p.now-p.old).toFixed(2);return d?`${n} <em class="${d>0?'inc':''}">Rs ${Math.abs(d)}</em> ${d<0?'sasta':'mehnga'} ho gaya`:''};
+const P=say('Petrol',D.petrol),Z=say('Diesel',D.diesel),L=P&&Z?[P,Z]:P?[P,'Diesel ki price mein koi change nahi']:Z?[Z,'Petrol ki price mein koi change nahi']:['Petrol aur diesel ki price','mein aaj koi change nahi'];
+h.innerHTML=L.map(x=>`<div><span>${x}</span></div>`).join('');
 const row=(n,t,p)=>{const d=+(p.now-p.old).toFixed(2);return `<tr><td>${n}<small>${t}</small></td><td class="o">Rs ${p.old}</td><td class="n">${p.now}</td><td><i class="${d<0?'dn':d>0?'up':''}">${d<0?'▼ ':d>0?'▲ ':''}Rs ${Math.abs(d)}</i></td></tr>`};
 c.innerHTML='<tr><th>PRODUCT</th><th>OLD PRICE</th><th>NEW PRICE</th><th>DIFFERENCE</th></tr>'+row('Petrol','Super · per litre',D.petrol)+row('Diesel','High Speed · per litre',D.diesel);
-document.fonts.load('700 88px Poppins').then(()=>{let z=50;const a=[h.firstChild,h.lastChild];h.lastChild.style.width='max-content';while(a.some(e=>e.offsetWidth>960)&&z>34){z-=2;a.forEach(e=>e.style.fontSize=z+'px')}});
+document.fonts.load('700 88px Poppins').then(()=>{let z=50;const a=[...h.querySelectorAll("span")];while(a.some(e=>e.offsetWidth>960)&&z>34){z-=2;a.forEach(e=>e.style.fontSize=z+'px')}});
 </script></body></html>
